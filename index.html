@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konakanchi Ganesh — AI Applications &amp; Python Developer</title>
+  <meta name="description" content="Portfolio of Konakanchi Ganesh — BCA graduate building grounded LLM applications, RAG pipelines, and machine learning tools in Python." />
+  <meta property="og:title" content="Konakanchi Ganesh — AI Applications &amp; Python Developer" />
+  <meta property="og:description" content="Grounded RAG systems with Groq API, scikit-learn anomaly detection, Streamlit dashboards, and SQL/Python engineering." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Konakanchi Ganesh home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <rect x="1" y="1" width="34" height="34" rx="9" stroke="currentColor" stroke-opacity="0.24" stroke-width="1.5"/>
+            <path d="M18.5 11.5A7.5 7.5 0 1 0 25 21H18.5V17.5H28.5V19A11 11 0 1 1 18.5 8C21.8 8 24.8 9.4 26.8 11.7L24.2 14.2A7.5 7.5 0 0 0 18.5 11.5Z" fill="currentColor"/>
+            <circle cx="27.5" cy="9.5" r="2.75" fill="var(--accent)"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Ganesh</span>
+          <span class="brand-sub">AI &amp; Python</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#playground" class="nav-link">Live Lab</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#credentials" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="openResumeBtn" class="btn btn-ghost btn-sm hide-mobile">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M6 2.5h5.5L15.5 6.5V17a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M11.5 2.5v4h4M7.5 10.5h5M7.5 13.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          Resume
+        </button>
+
+        <button type="button" id="themeToggle" class="icon-btn" aria-label="Switch to light mode" title="Toggle dark/light mode">
+          <svg id="themeIconSun" class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <svg id="themeIconMoon" class="icon hidden" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M16.5 12.2A6.8 6.8 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button type="button" id="menuToggle" class="icon-btn show-mobile" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNav" class="mobile-nav" hidden>
+      <nav class="container mobile-nav-inner" aria-label="Mobile navigation">
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#playground" class="mobile-nav-link">Live Lab</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#credentials" class="mobile-nav-link">Education</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <button type="button" id="openResumeBtnMobile" class="btn btn-secondary btn-full">View Printable Resume</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero-section">
+      <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="status-pill reveal">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>BCA Graduate · Bengaluru · Open to AI &amp; Python Roles</span>
+          </div>
+
+          <h1 class="hero-title reveal">
+            <span class="hero-kicker">Konakanchi Ganesh</span>
+            Building <span class="text-gradient">grounded AI</span> &amp; reliable Python systems.
+          </h1>
+
+          <p class="hero-subtitle reveal">
+            BCA graduate building AI applications with <strong>Groq LLM APIs</strong>, keyword retrieval (RAG), and <strong>Python</strong>. I focus on systems that ground answers in source text, test refusal cases explicitly, and prefer dependable engineering over unnecessary complexity.
+          </p>
+
+          <div class="hero-cta-row reveal">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects
+              <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4.5 10h11M11 5.5 15.5 10 11 14.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#playground" class="btn btn-secondary">
+              Try Interactive Lab
+            </a>
+            <button type="button" id="heroResumeBtn" class="btn btn-ghost">
+              Printable Resume
+            </button>
+          </div>
+
+          <div class="hero-links reveal">
+            <a href="https://github.com/Ganesh-k66" target="_blank" rel="noopener noreferrer" class="inline-chip">
+              <svg class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.36c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 10 2Z" clip-rule="evenodd"/>
+              </svg>
+              github.com/Ganesh-k66
+            </a>
+            <a id="heroLinkedinLink" href="https://www.linkedin.com/in/konakanchi-ganesh-k2003" target="_blank" rel="noopener noreferrer" class="inline-chip">
+              <svg class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M4.5 3A1.5 1.5 0 1 0 4.5 6a1.5 1.5 0 0 0 0-3ZM3.2 7.5h2.6V17H3.2V7.5ZM8.5 7.5H11v1.3h.04c.35-.66 1.2-1.36 2.47-1.36 2.64 0 3.13 1.74 3.13 4V17h-2.6v-4.92c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V17H8.5V7.5Z"/>
+              </svg>
+              LinkedIn: Konakanchi Ganesh
+            </a>
+            <button type="button" class="inline-chip copy-btn" data-copy="konakanchiganesh666@gmail.com">
+              <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9A1.5 1.5 0 0 1 15.5 16h-11A1.5 1.5 0 0 1 3 14.5v-9Z" stroke="currentColor" stroke-width="1.5"/>
+                <path d="m3.5 5.5 6.5 4.8 6.5-4.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              konakanchiganesh666@gmail.com
+            </button>
+          </div>
+        </div>
+
+        <!-- Engineering Spec Card -->
+        <aside class="hero-card spotlight-card reveal" aria-label="Candidate profile summary">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="window-title">ganesh_profile.py</span>
+            <span class="window-badge">verified</span>
+          </div>
+
+          <div class="spec-body">
+            <div class="code-snippet">
+              <pre><code><span class="code-line" style="--line-i:0"><span class="tok-kw">engineer</span> = {</span><span class="code-line" style="--line-i:1">  <span class="tok-key">"name"</span>: <span class="tok-str">"Konakanchi Ganesh"</span>,</span><span class="code-line" style="--line-i:2">  <span class="tok-key">"degree"</span>: <span class="tok-str">"BCA (CGPA 7.96/10)"</span>,</span><span class="code-line" style="--line-i:3">  <span class="tok-key">"university"</span>: <span class="tok-str">"Bengaluru City University"</span>,</span><span class="code-line" style="--line-i:4">  <span class="tok-key">"ai_focus"</span>: [<span class="tok-str">"Groq LLM APIs"</span>, <span class="tok-str">"RAG"</span>, <span class="tok-str">"Evaluation"</span>],</span><span class="code-line" style="--line-i:5">  <span class="tok-key">"data_ml"</span>: [<span class="tok-str">"Pandas"</span>, <span class="tok-str">"Scikit-learn"</span>, <span class="tok-str">"Streamlit"</span>],</span><span class="code-line" style="--line-i:6">  <span class="tok-key">"databases"</span>: [<span class="tok-str">"MySQL"</span>, <span class="tok-str">"SQL Joins &amp; Aggregates"</span>],</span><span class="code-line" style="--line-i:7">}<span class="term-cursor" aria-hidden="true"></span></span></code></pre>
+            </div>
+
+            <div class="spec-metrics">
+              <div class="metric-tile">
+                <span class="metric-label">Education</span>
+                <strong class="metric-value"><span data-count-target="7.96" data-count-decimals="2">7.96</span> / 10</strong>
+                <span class="metric-sub">BCA · Seshadripuram FGC</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Core Principle</span>
+                <strong class="metric-value">Grounded Only</strong>
+                <span class="metric-sub">"I don't know" refusal checks</span>
+              </div>
+            </div>
+
+            <div class="principle-callout">
+              <span class="callout-tag">Engineering Decision Note</span>
+              <p>Tested a tool-calling agent against a deterministic RAG pipeline; caught LLM arithmetic errors in testing and kept the simpler grounded pipeline for real answers.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">01 / Selected Engineering Projects</span>
+          <h2 class="section-title">Practical AI &amp; Data Applications</h2>
+          <p class="section-desc">
+            Two end-to-end projects built from scratch in Python—combining retrieval accuracy, explicit evaluation, regression modeling, and interactive dashboards.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: Doc Q&A with RAG -->
+          <article class="project-card spotlight-card reveal">
+            <div class="project-top">
+              <div class="project-meta">
+                <span class="project-num">PROJECT 01</span>
+                <span class="project-tag">LLM + Retrieval</span>
+              </div>
+              <h3 class="project-title">Doc Q&amp;A with RAG</h3>
+              <p class="project-summary">
+                Document question-answering system that chunks source text into paragraphs, ranks relevance by shared words, and constrains a Groq-hosted LLM to answer strictly from retrieved context.
+              </p>
+            </div>
+
+            <!-- Interactive Architecture Switcher -->
+            <div class="arch-switcher">
+              <div class="arch-tabs" role="tablist" aria-label="Doc Q&amp;A Architecture comparison">
+                <button type="button" class="arch-toggle-btn active" role="tab" aria-selected="true" data-arch="pipeline">
+                  Production Pipeline (Used)
+                </button>
+                <button type="button" class="arch-toggle-btn" role="tab" aria-selected="false" data-arch="agent">
+                  Experimental Agent (Tested)
+                </button>
+              </div>
+
+              <div id="archPanelPipeline" class="arch-panel active" role="tabpanel">
+                <div class="pipeline-flow" aria-label="Grounded RAG flow diagram">
+                  <div class="flow-node">
+                    <span class="flow-step">1</span>
+                    <strong>Chunking</strong>
+                    <small>Split text into paragraphs</small>
+                  </div>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <div class="flow-node">
+                    <span class="flow-step">2</span>
+                    <strong>Score &amp; Rank</strong>
+                    <small>Shared-word overlap</small>
+                  </div>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <div class="flow-node">
+                    <span class="flow-step">3</span>
+                    <strong>Groq LLM</strong>
+                    <small>Context-only + refusal</small>
+                  </div>
+                </div>
+                <p class="arch-note">
+                  <strong>Result:</strong> Reliable grounded answers and verified <code>"I don't know"</code> behavior when the top paragraph lacks the answer.
+                </p>
+              </div>
+
+              <div id="archPanelAgent" class="arch-panel" role="tabpanel" hidden>
+                <div class="pipeline-flow">
+                  <div class="flow-node">
+                    <span class="flow-step">A</span>
+                    <strong>Tool Loop</strong>
+                    <small>Model selects action</small>
+                  </div>
+                  <span class="flow-arrow" aria-hidden="true">⇄</span>
+                  <div class="flow-node">
+                    <span class="flow-step">B</span>
+                    <strong>Search / Calc</strong>
+                    <small>Doc search or calculator</small>
+                  </div>
+                  <span class="flow-arrow" aria-hidden="true">→</span>
+                  <div class="flow-node flow-node-warn">
+                    <span class="flow-step">!</span>
+                    <strong>Eval Finding</strong>
+                    <small>Arithmetic errors caught</small>
+                  </div>
+                </div>
+                <p class="arch-note arch-note-warn">
+                  <strong>Engineering Call:</strong> Hand-testing revealed wrong arithmetic in the agent loop, so the simpler deterministic pipeline is used for real answers.
+                </p>
+              </div>
+            </div>
+
+            <ul class="project-bullets">
+              <li>Split text documents into paragraphs, ranked them against a question by shared words, and sent the best paragraph to an LLM.</li>
+              <li>Set prompt rules requiring the model to answer only from that paragraph and output <code>"I don't know"</code> when missing.</li>
+              <li>Hand-tested expected answers and refusal edge cases; evaluated an experimental search + calculator agent before choosing reliability.</li>
+            </ul>
+
+            <div class="tech-pills">
+              <span>Python</span>
+              <span>Groq API</span>
+              <span>Prompt Rules</span>
+              <span>RAG Chunking</span>
+              <span>Tool-Calling</span>
+              <span>Refusal Testing</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/Ganesh-k66/doc-qa-rag" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <svg class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.36c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 10 2Z" clip-rule="evenodd"/>
+                </svg>
+                GitHub Repo
+              </a>
+              <button type="button" class="btn btn-primary btn-sm jump-lab-btn" data-target-lab="rag">
+                Simulate RAG Pipeline ↓
+              </button>
+            </div>
+          </article>
+
+          <!-- Project 2: Smart Energy Analytics -->
+          <article class="project-card spotlight-card reveal">
+            <div class="project-top">
+              <div class="project-meta">
+                <span class="project-num">PROJECT 02</span>
+                <span class="project-tag">ML + Dashboard</span>
+              </div>
+              <h3 class="project-title">Smart Energy Analytics</h3>
+              <p class="project-summary">
+                Hourly <code>kWp</code> energy analytics workflow combining two-rate tariff billing, threshold alerting, linear regression expected-load prediction, and error-based anomaly detection in Streamlit.
+              </p>
+            </div>
+
+            <div class="energy-preview-card" aria-hidden="true">
+              <div class="mini-stat-row">
+                <div>
+                  <span class="mini-label">Tariff Logic</span>
+                  <strong>Two-Rate Split</strong>
+                </div>
+                <div>
+                  <span class="mini-label">ML Model</span>
+                  <strong>Linear Regression</strong>
+                </div>
+                <div>
+                  <span class="mini-label">Anomaly Rules</span>
+                  <strong>Threshold + Error</strong>
+                </div>
+              </div>
+              <svg class="mini-sparkline" viewBox="0 0 360 76" fill="none">
+                <path class="spark-actual" pathLength="100" d="M10 60 C 48 56, 68 42, 95 44 C 122 46, 145 20, 175 24 C 205 28, 224 45, 255 38 C 286 31, 305 14, 348 22" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+                <path class="spark-reg" d="M10 55 L348 28" stroke="var(--accent-amber)" stroke-width="1.6" stroke-dasharray="5 5"/>
+                <circle class="spark-dot" cx="164" cy="22" r="4.5" fill="var(--accent-amber)"/>
+                <circle class="spark-dot spark-dot-delay" cx="312" cy="17" r="4.5" fill="var(--accent-rose)"/>
+              </svg>
+            </div>
+
+            <ul class="project-bullets">
+              <li>Analysed hourly <code>kWp</code> data, applied a two-rate tariff schedule, and flagged high consumption readings using a threshold rule.</li>
+              <li>Trained a <code>scikit-learn</code> linear regression model to predict expected values and flagged readings with a large residual error.</li>
+              <li>Built an interactive <strong>Streamlit</strong> dashboard to surface tariff costs, regression predictions, and flagged anomaly hours clearly.</li>
+            </ul>
+
+            <div class="tech-pills">
+              <span>Python</span>
+              <span>Pandas</span>
+              <span>NumPy</span>
+              <span>Scikit-learn</span>
+              <span>Matplotlib</span>
+              <span>Streamlit</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/Ganesh-k66/smart-energy-analytics" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <svg class="icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path fill-rule="evenodd" d="M10 2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.36c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 10 2Z" clip-rule="evenodd"/>
+                </svg>
+                GitHub Repo
+              </a>
+              <button type="button" class="btn btn-primary btn-sm jump-lab-btn" data-target-lab="energy">
+                Simulate Energy Analytics ↓
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Engineering Lab -->
+    <section id="playground" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">02 / Interactive Browser Simulation</span>
+          <h2 class="section-title">Live Project Engineering Lab</h2>
+          <p class="section-desc">
+            Test the exact logic behind both resume projects right in your browser—client-side simulations demonstrating paragraph retrieval &amp; refusal checks, plus two-rate tariff &amp; linear regression error flagging.
+          </p>
+        </div>
+
+        <div class="lab-shell reveal">
+          <div class="lab-header">
+            <div class="lab-tabs" role="tablist" aria-label="Interactive project simulators">
+              <button type="button" class="lab-tab active" role="tab" aria-selected="true" data-lab="rag">
+                <span class="lab-dot"></span>
+                Doc Q&amp;A (RAG) &amp; Refusal Lab
+              </button>
+              <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab="energy">
+                <span class="lab-dot lab-dot-amber"></span>
+                Smart Energy Regression Lab
+              </button>
+            </div>
+            <span class="sim-badge">Client-Side Algorithm Demo</span>
+          </div>
+
+          <!-- Lab 1: RAG Simulator -->
+          <div id="labPanelRag" class="lab-panel active" role="tabpanel">
+            <div class="rag-controls">
+              <div class="rag-input-row">
+                <label for="ragQuestionInput" class="sr-only">Ask a question about the document</label>
+                <input type="text" id="ragQuestionInput" class="text-input" value="How are document paragraphs ranked against a question?" placeholder="Ask a question grounded in the source paragraphs..." />
+                <button type="button" id="ragRunBtn" class="btn btn-primary">Run Retrieval</button>
+              </div>
+
+              <div class="rag-toolbar">
+                <div class="preset-group">
+                  <span class="toolbar-label">Test Cases:</span>
+                  <button type="button" class="chip-btn rag-preset-btn active" data-question="How are document paragraphs ranked against a question?">Grounded Query</button>
+                  <button type="button" class="chip-btn rag-preset-btn" data-question="What is the rainfall forecast for Bengaluru tomorrow?">Refusal Case ("I don't know")</button>
+                  <button type="button" class="chip-btn rag-preset-btn" data-question="Why was the experimental agent replaced with the simpler pipeline?">Agent Evaluation Finding</button>
+                </div>
+
+                <div class="mode-group">
+                  <div class="segmented" role="group" aria-label="Simulation mode">
+                    <button type="button" class="rag-mode-btn active" data-mode="grounded">Grounded Pipeline</button>
+                    <button type="button" class="rag-mode-btn" data-mode="agent">Experimental Agent</button>
+                  </div>
+                  <button type="button" id="ragDocToggleBtn" class="btn btn-ghost btn-sm">Edit Source Text</button>
+                </div>
+              </div>
+
+              <div id="ragDocEditorWrap" class="doc-editor-wrap" hidden>
+                <div class="doc-editor-head">
+                  <label for="ragDocTextarea">Source Document Paragraphs (separated by blank lines)</label>
+                  <button type="button" id="ragResetDocBtn" class="btn btn-ghost btn-sm">Reset Default Text</button>
+                </div>
+                <textarea id="ragDocTextarea" rows="7" class="doc-textarea"></textarea>
+              </div>
+            </div>
+
+            <div class="rag-results-grid">
+              <div class="rag-column">
+                <div class="col-head">
+                  <h4>1. Paragraph Chunking &amp; Shared-Word Ranking</h4>
+                  <span class="col-meta">Ranked by keyword overlap</span>
+                </div>
+                <div id="ragChunksList" class="chunks-list"></div>
+              </div>
+
+              <div class="rag-column">
+                <div class="col-head">
+                  <h4>2. Constrained Prompt &amp; Model Output</h4>
+                  <span id="ragOutputStatus" class="status-badge status-pass">Grounded Answer</span>
+                </div>
+
+                <div class="output-box">
+                  <div id="ragStepper" class="rag-stepper" aria-label="Pipeline execution steps">
+                    <span class="step-pill is-done" data-step="chunk">1. Chunking</span>
+                    <span class="step-sep" aria-hidden="true">→</span>
+                    <span class="step-pill is-done" data-step="score">2. Scoring</span>
+                    <span class="step-sep" aria-hidden="true">→</span>
+                    <span class="step-pill is-done" data-step="ground">3. Grounding</span>
+                  </div>
+
+                  <div class="prompt-rule-box">
+                    <span class="rule-label">System Prompt Rule</span>
+                    <code>Answer ONLY using the top retrieved paragraph. If the answer is not in the text, reply "I don't know".</code>
+                  </div>
+
+                  <div id="ragOutputText" class="rag-answer-body"></div>
+
+                  <div class="matched-row">
+                    <span class="rule-label">Matched Tokens</span>
+                    <div id="ragMatchedKeywords" class="token-chips"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lab 2: Smart Energy Analytics Simulator -->
+          <div id="labPanelEnergy" class="lab-panel" role="tabpanel" hidden>
+            <div class="energy-controls-bar">
+              <div class="preset-group">
+                <span class="toolbar-label">Hourly Dataset Profile:</span>
+                <button type="button" class="chip-btn energy-preset-btn active" data-preset="weekday">Normal Weekday</button>
+                <button type="button" class="chip-btn energy-preset-btn" data-preset="peak">Evening Peak Spike</button>
+                <button type="button" class="chip-btn energy-preset-btn" data-preset="drift">Sensor Anomaly Day</button>
+              </div>
+            </div>
+
+            <div class="sliders-grid">
+              <label class="slider-card">
+                <div class="slider-head">
+                  <span>Off-Peak Tariff</span>
+                  <strong id="offPeakTariffVal">4.50 / kWh</strong>
+                </div>
+                <input type="range" id="offPeakTariffInput" min="2" max="8" step="0.5" value="4.5" />
+              </label>
+
+              <label class="slider-card">
+                <div class="slider-head">
+                  <span>Peak Tariff (17–22h)</span>
+                  <strong id="peakTariffVal">8.50 / kWh</strong>
+                </div>
+                <input type="range" id="peakTariffInput" min="4" max="14" step="0.5" value="8.5" />
+              </label>
+
+              <label class="slider-card">
+                <div class="slider-head">
+                  <span>Threshold Rule (kWp)</span>
+                  <strong id="thresholdVal">6.5 kWp</strong>
+                </div>
+                <input type="range" id="thresholdInput" min="3.5" max="9.5" step="0.25" value="6.5" />
+              </label>
+
+              <label class="slider-card">
+                <div class="slider-head">
+                  <span>Regression Error Flag (|Δ|)</span>
+                  <strong id="errorLimitVal">1.20 kWp</strong>
+                </div>
+                <input type="range" id="errorLimitInput" min="0.5" max="2.8" step="0.1" value="1.2" />
+              </label>
+            </div>
+
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <span class="kpi-label">Total Daily Load</span>
+                <strong id="kpiTotalKwp" class="kpi-num">0.0 kWp</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Two-Rate Tariff Cost</span>
+                <strong id="kpiTotalCost" class="kpi-num">0.00 units</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Threshold Flags</span>
+                <strong id="kpiThresholdFlags" class="kpi-num kpi-amber">0 hrs</strong>
+              </div>
+              <div class="kpi-box">
+                <span class="kpi-label">Regression Error Flags</span>
+                <strong id="kpiErrorFlags" class="kpi-num kpi-rose">0 hrs</strong>
+              </div>
+            </div>
+
+            <div class="energy-visual-grid">
+              <div class="chart-card">
+                <div class="chart-header">
+                  <div>
+                    <h4>Hourly Actual kWp vs. Linear Regression Prediction</h4>
+                    <p>Bars show measured kWp; dashed line shows OLS linear regression fit across 24 hours.</p>
+                  </div>
+                  <div class="chart-legend">
+                    <span><i class="leg-dot leg-normal"></i> Normal</span>
+                    <span><i class="leg-dot leg-thresh"></i> High Threshold</span>
+                    <span><i class="leg-dot leg-err"></i> Large Error</span>
+                    <span><i class="leg-line"></i> Regression Fit</span>
+                  </div>
+                </div>
+                <div class="chart-stage">
+                  <svg id="energyChartSvg" viewBox="0 0 760 280" role="img" aria-label="Hourly kWp readings compared with linear regression predictions"></svg>
+                  <div id="energyChartTooltip" class="chart-tooltip" hidden></div>
+                </div>
+              </div>
+
+              <div class="table-card">
+                <div class="chart-header">
+                  <h4>Flagged &amp; Peak Hour Inspection</h4>
+                </div>
+                <div class="table-scroll">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Hour</th>
+                        <th>Actual</th>
+                        <th>Pred</th>
+                        <th>|Error|</th>
+                        <th>Tariff</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="energyTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Matrix Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">03 / Technical Capabilities</span>
+          <h2 class="section-title">AI Engineering &amp; Python Stack</h2>
+          <p class="section-desc">
+            Skills directly applied across LLM retrieval workflows, machine learning error analysis, SQL databases, and dashboard development.
+          </p>
+        </div>
+
+        <div class="skills-filter-bar reveal" role="group" aria-label="Filter skills by domain">
+          <button type="button" class="chip-btn skill-filter-btn active" data-filter="all">All Skills</button>
+          <button type="button" class="chip-btn skill-filter-btn" data-filter="ai">AI, LLMs &amp; Evaluation</button>
+          <button type="button" class="chip-btn skill-filter-btn" data-filter="data">Python &amp; ML Libraries</button>
+          <button type="button" class="chip-btn skill-filter-btn" data-filter="db-tools">SQL, MySQL &amp; Tools</button>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card spotlight-card reveal" data-category="ai">
+            <div class="skill-icon">01</div>
+            <h3>LLM Applications</h3>
+            <p>Building structured LLM API workflows with Groq, designing strict system rules and deterministic output formats.</p>
+            <div class="skill-tags">
+              <span>Groq API</span>
+              <span>Prompt Design</span>
+              <span>Output Rules</span>
+            </div>
+          </article>
+
+          <article class="skill-card spotlight-card reveal" data-category="ai">
+            <div class="skill-icon">02</div>
+            <h3>Retrieval (RAG)</h3>
+            <p>Paragraph document chunking, keyword-based retrieval and relevance scoring, and context-grounded answer generation.</p>
+            <div class="skill-tags">
+              <span>Document Chunking</span>
+              <span>Keyword Scoring</span>
+              <span>Grounded Answers</span>
+            </div>
+          </article>
+
+          <article class="skill-card spotlight-card reveal" data-category="ai">
+            <div class="skill-icon">03</div>
+            <h3>Agents &amp; Evaluation</h3>
+            <p>Tool-calling loops (search &amp; calculator), hand-testing outputs against expected results, and validating refusal cases.</p>
+            <div class="skill-tags">
+              <span>Tool-Calling Loop</span>
+              <span>Refusal Testing</span>
+              <span>Error Checking</span>
+            </div>
+          </article>
+
+          <article class="skill-card spotlight-card reveal" data-category="data">
+            <div class="skill-icon">04</div>
+            <h3>Machine Learning</h3>
+            <p>Train-and-predict workflows with linear regression in <code>scikit-learn</code>, residual calculation, and error-threshold analysis.</p>
+            <div class="skill-tags">
+              <span>Linear Regression</span>
+              <span>Scikit-learn</span>
+              <span>Error Analysis</span>
+            </div>
+          </article>
+
+          <article class="skill-card spotlight-card reveal" data-category="data">
+            <div class="skill-icon">05</div>
+            <h3>Python Data &amp; Apps</h3>
+            <p>Tabular time-series processing, numerical computation, plotting, and interactive web dashboards for analytics.</p>
+            <div class="skill-tags">
+              <span>Python</span>
+              <span>Pandas</span>
+              <span>NumPy</span>
+              <span>Matplotlib</span>
+              <span>Streamlit</span>
+            </div>
+          </article>
+
+          <article class="skill-card spotlight-card reveal" data-category="db-tools">
+            <div class="skill-icon">06</div>
+            <h3>SQL, MySQL &amp; Workflow</h3>
+            <p>Relational schema design and querying in MySQL alongside version-controlled development workflows.</p>
+            <div class="skill-tags">
+              <span>MySQL</span>
+              <span>JOIN &amp; GROUP BY</span>
+              <span>CRUD &amp; Aggregates</span>
+              <span>Git &amp; GitHub</span>
+              <span>VS Code</span>
+              <span>MySQL Workbench</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education, Certification & Engineering Mindset -->
+    <section id="credentials" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">04 / Academic Foundation</span>
+          <h2 class="section-title">Education, Certification &amp; Approach</h2>
+        </div>
+
+        <div class="credentials-grid">
+          <article class="credential-card credential-primary spotlight-card reveal">
+            <span class="cred-badge">Education</span>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <p class="cred-org">Seshadripuram First Grade College, Bengaluru City University</p>
+            <div class="cred-highlight-wrap">
+              <div class="cred-highlight">
+                <span>CGPA</span>
+                <strong><span data-count-target="7.96" data-count-decimals="2">7.96</span> / 10</strong>
+              </div>
+              <div class="cgpa-meter" aria-hidden="true">
+                <span class="cgpa-fill" data-width="79.6%"></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="credential-card spotlight-card reveal">
+            <span class="cred-badge">Certification</span>
+            <h3>AI Course</h3>
+            <p class="cred-org">Learn More Technologies</p>
+            <p class="cred-desc">Practical foundation applied directly into LLM API workflows, RAG retrieval pipelines, and scikit-learn regression projects.</p>
+          </article>
+
+          <article class="credential-card mindset-card spotlight-card reveal">
+            <span class="cred-badge">How I Build</span>
+            <ul class="mindset-list">
+              <li><strong>Ground outputs:</strong> Constrain LLMs to retrieved paragraphs with clear <code>"I don't know"</code> fallbacks.</li>
+              <li><strong>Verify before trusting:</strong> Hand-test expected answers and drop unreliable agent paths when simpler pipelines perform better.</li>
+              <li><strong>Ship observable tools:</strong> Turn raw Python and ML analyses into clear Streamlit interfaces.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-info reveal">
+            <span class="section-eyebrow">05 / Get In Touch</span>
+            <h2 class="section-title">Let’s build reliable AI &amp; Python applications together.</h2>
+            <p class="section-desc">
+              Looking for an entry-level AI Developer, Python Developer, or Applied ML / Data Analyst role where I can contribute and grow.
+            </p>
+
+            <div class="contact-cards">
+              <div class="contact-item reveal">
+                <div>
+                  <span class="contact-label">Email</span>
+                  <a href="mailto:konakanchiganesh666@gmail.com" class="contact-value">konakanchiganesh666@gmail.com</a>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="konakanchiganesh666@gmail.com">Copy</button>
+              </div>
+
+              <div class="contact-item reveal">
+                <div>
+                  <span class="contact-label">Phone</span>
+                  <a href="tel:+919666383480" class="contact-value">+91 9666383480</a>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm copy-btn" data-copy="+91 9666383480">Copy</button>
+              </div>
+
+              <div class="contact-item reveal">
+                <div>
+                  <span class="contact-label">GitHub</span>
+                  <a href="https://github.com/Ganesh-k66" target="_blank" rel="noopener noreferrer" class="contact-value">github.com/Ganesh-k66</a>
+                </div>
+                <a href="https://github.com/Ganesh-k66" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Open ↗</a>
+              </div>
+
+              <div class="contact-item reveal">
+                <div>
+                  <span class="contact-label">LinkedIn</span>
+                  <a id="contactLinkedinLink" href="https://www.linkedin.com/in/konakanchi-ganesh-k2003" target="_blank" rel="noopener noreferrer" class="contact-value">linkedin.com/in/konakanchi-ganesh-k2003</a>
+                </div>
+                <a id="contactLinkedinBtn" href="https://www.linkedin.com/in/konakanchi-ganesh-k2003" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Profile ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contactForm" class="contact-form-card spotlight-card reveal" novalidate>
+            <h3>Quick Message Draft</h3>
+            <p class="form-sub">Compose an email draft directly to <code>konakanchiganesh666@gmail.com</code> or copy it to your clipboard.</p>
+
+            <div class="form-field">
+              <label for="contactName">Your Name</label>
+              <input type="text" id="contactName" class="text-input" placeholder="e.g., Priya Sharma" required />
+            </div>
+
+            <div class="form-field">
+              <label for="contactCompany">Company / Role</label>
+              <input type="text" id="contactCompany" class="text-input" placeholder="e.g., Junior AI Engineer" />
+            </div>
+
+            <div class="form-field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" rows="4" class="text-input" placeholder="Hi Ganesh, we reviewed your Doc Q&amp;A RAG and Smart Energy Analytics projects..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="contactMailtoBtn" class="btn btn-primary">Open Email App</button>
+              <button type="button" id="contactCopyBtn" class="btn btn-secondary">Copy Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="footerYear">2026</span> Konakanchi Ganesh · BCA Graduate, Bengaluru</p>
+      <div class="footer-links">
+        <a href="#top">Back to top ↑</a>
+        <a href="https://github.com/Ganesh-k66" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:konakanchiganesh666@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Printable ATS-Friendly Resume Modal -->
+  <div id="resumeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-toolbar no-print">
+        <h2 id="resumeModalTitle">Resume Preview (Print-Ready)</h2>
+        <div class="modal-toolbar-actions">
+          <button type="button" id="printResumeBtn" class="btn btn-primary btn-sm">Print / Save PDF</button>
+          <button type="button" id="closeResumeBtn" class="btn btn-ghost btn-sm" aria-label="Close resume preview">Close ✕</button>
+        </div>
+      </div>
+
+      <article class="resume-sheet">
+        <header class="rs-header">
+          <h1>GANESH (Konakanchi Ganesh)</h1>
+          <p>
+            konakanchiganesh666@gmail.com &nbsp;|&nbsp; +91 9666383480 &nbsp;|&nbsp;
+            <a href="https://www.linkedin.com/in/konakanchi-ganesh-k2003" target="_blank" rel="noopener noreferrer">linkedin.com/in/konakanchi-ganesh-k2003</a> &nbsp;|&nbsp;
+            <a href="https://github.com/Ganesh-k66" target="_blank" rel="noopener noreferrer">github.com/Ganesh-k66</a>
+          </p>
+        </header>
+
+        <section class="rs-section">
+          <h2>Career Objective</h2>
+          <p>BCA graduate building AI applications with LLM APIs, retrieval, and Python. Built a document question-answering tool that grounds model answers in source text; looking for a role where I can contribute and grow.</p>
+        </section>
+
+        <section class="rs-section">
+          <h2>AI &amp; Technical Skills</h2>
+          <ul>
+            <li><strong>LLM Applications:</strong> LLM API calls (Groq), prompt design with rules and output formats</li>
+            <li><strong>Retrieval (RAG):</strong> Document chunking, keyword-based retrieval and scoring, grounded answers</li>
+            <li><strong>Agents &amp; Evaluation:</strong> Tool-calling loop with search and calculator tools; hand-tested answers against expected results, testing refusal cases</li>
+            <li><strong>Machine Learning:</strong> Linear regression (scikit-learn), train-and-predict workflow, error analysis</li>
+            <li><strong>Languages &amp; Libraries:</strong> Python, SQL, Pandas, NumPy, Matplotlib, Scikit-learn, Streamlit</li>
+            <li><strong>Databases &amp; Tools:</strong> MySQL (tables, inserts, updates, deletes, GROUP BY, joins, aggregates), Git, GitHub, VS Code, MySQL Workbench</li>
+          </ul>
+        </section>
+
+        <section class="rs-section">
+          <h2>Projects</h2>
+          <div class="rs-project">
+            <h3>Doc Q&amp;A with RAG (Python, Groq API) — <span>github.com/Ganesh-k66/doc-qa-rag</span></h3>
+            <ul>
+              <li>Split text documents into paragraphs, ranked them against a question by shared words, and sent the best paragraph to an LLM.</li>
+              <li>Set the model to answer only from that paragraph, and to say "I don't know" when the answer isn't there.</li>
+              <li>Built an experimental agent in which the model chooses between document search and a calculator; testing showed wrong arithmetic, so the simpler pipeline is used for real answers.</li>
+            </ul>
+          </div>
+          <div class="rs-project">
+            <h3>Smart Energy Analytics (Python, Pandas, scikit-learn, Streamlit) — <span>github.com/Ganesh-k66/smart-energy-analytics</span></h3>
+            <ul>
+              <li>Analysed hourly kWp data, applied a two-rate tariff, and flagged high readings with a threshold rule.</li>
+              <li>Trained a linear regression model to predict expected values, and flagged readings with a large error.</li>
+              <li>Built a Streamlit dashboard to show the results.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="rs-section rs-two-col">
+          <div>
+            <h2>Certifications</h2>
+            <p>AI Course — Learn More Technologies</p>
+          </div>
+          <div>
+            <h2>Education</h2>
+            <p><strong>Bachelor of Computer Applications (BCA)</strong><br />Seshadripuram First Grade College, Bengaluru City University — CGPA: 7.96/10</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
